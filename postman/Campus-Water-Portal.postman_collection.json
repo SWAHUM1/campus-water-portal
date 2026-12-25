@@ -1,0 +1,78 @@
+{
+  "info": {
+    "name": "Campus Water Portal",
+    "description": "Core API workflow. Run Login first; it stores the access token for later requests.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [{ "key": "token", "value": "{{accessToken}}", "type": "string" }]
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://127.0.0.1:8080/api/v1" },
+    { "key": "username", "value": "admin" },
+    { "key": "password", "value": "CampusWater!2026" },
+    { "key": "accessToken", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"{{username}}\",\n  \"password\": \"{{password}}\"\n}"
+            },
+            "url": "{{baseUrl}}/auth/login",
+            "auth": { "type": "noauth" }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const body = pm.response.json();",
+                  "if (body.access_token) { pm.collectionVariables.set('accessToken', body.access_token); }",
+                  "pm.test('login ok', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Me",
+          "request": { "method": "GET", "url": "{{baseUrl}}/auth/me" }
+        }
+      ]
+    },
+    {
+      "name": "Reference",
+      "item": [
+        { "name": "Campuses", "request": { "method": "GET", "url": "{{baseUrl}}/campuses" } },
+        { "name": "Asset types", "request": { "method": "GET", "url": "{{baseUrl}}/asset-types" } }
+      ]
+    },
+    {
+      "name": "Assets and reports",
+      "item": [
+        { "name": "List assets", "request": { "method": "GET", "url": "{{baseUrl}}/assets" } },
+        { "name": "Asset GeoJSON", "request": { "method": "GET", "url": "{{baseUrl}}/assets/geojson" } },
+        { "name": "List health logs", "request": { "method": "GET", "url": "{{baseUrl}}/health-logs" } }
+      ]
+    },
+    {
+      "name": "Operations",
+      "item": [
+        { "name": "List tickets", "request": { "method": "GET", "url": "{{baseUrl}}/tickets" } },
+        { "name": "Notifications", "request": { "method": "GET", "url": "{{baseUrl}}/notifications" } },
+        { "name": "Analytics summary", "request": { "method": "GET", "url": "{{baseUrl}}/analytics/summary" } },
+        { "name": "AI models", "request": { "method": "GET", "url": "{{baseUrl}}/ai/models" } },
+        { "name": "Risk ranking", "request": { "method": "GET", "url": "{{baseUrl}}/risk/ranking" } }
+      ]
+    }
+  ]
+}

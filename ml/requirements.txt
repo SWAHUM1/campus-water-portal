@@ -1,0 +1,4 @@
+-r ../backend/requirements.txt
+torch==2.15.0
+torchvision==0.29.2
+onnx==1.23.2

@@ -1,0 +1,42 @@
+.DS_Store
+.env
+.env.*
+!.env.example
+*.log
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+backend/.venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Node / frontend
+node_modules/
+dist/
+.vite/
+
+# Local data and ML artifacts
+ml/datasets/*
+!ml/datasets/.gitkeep
+ml/models/*
+!ml/models/.gitkeep
+backend/ml_artifacts/
+ml/notebooks/.ipynb_checkpoints/
+*.onnx
+*.pt
+*.pth
+*.joblib
+*.pkl
+*.csv
+!ml/datasets/README.md
+
+# Local volumes and exports
+data/
+exports/
+tmp/

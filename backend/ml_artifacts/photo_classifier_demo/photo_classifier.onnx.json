@@ -1,0 +1,76 @@
+{
+  "demo": true,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 1.4202414183389573,
+      "validation_loss": 1.3796013309842063
+    },
+    {
+      "epoch": 2,
+      "train_loss": 1.0480399415606545,
+      "validation_loss": 1.3132140636444092
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.8930575194812956,
+      "validation_loss": 1.2851650487808954
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.6424448121161688,
+      "validation_loss": 1.2580707867940266
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.6370838114193508,
+      "validation_loss": 1.242643918309893
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.5533522367477417,
+      "validation_loss": 1.2328507389341081
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.4548093137286958,
+      "validation_loss": 1.224256606329055
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.46247793663115727,
+      "validation_loss": 1.2238603546505882
+    }
+  ],
+  "kind": "photo_classifier",
+  "metrics": {
+    "notes": "Weakly labelled web demo split only; this is not a campus result. The four-class model is advisory for clear/partial/overflow. Blocked decisions come from the separate published binary blockage model."
+  },
+  "provenance": {
+    "backbone": "efficientnet_b0",
+    "data": "Openverse CC0/BY/BY-SA web images; 62 curated images; weakly labelled",
+    "input": "RGB 224x224 center crop, ImageNet normalization",
+    "limitations": "Noisy web labels; not campus-validated; demo only.",
+    "manifest": "local demo manifest (not included)",
+    "pretraining": "imagenet",
+    "seed": 42,
+    "split": {
+      "assets": {
+        "test": 1,
+        "train": 1,
+        "validation": 1
+      },
+      "rows": {
+        "test": 20,
+        "train": 21,
+        "validation": 21
+      }
+    }
+  },
+  "trained_at": "2026-12-02T17:12:58.505235+00:00",
+  "version": "demo-web-photo-classifier-20261202171258",
+  "ensemble": {
+    "blocked": "drain-blockage-resnet50-v1-int8",
+    "rule": "Binary blockage probability replaces the four-class blocked probability; remaining classes are renormalised."
+  }
+}

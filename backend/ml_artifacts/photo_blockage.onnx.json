@@ -1,0 +1,29 @@
+{
+  "kind": "blockage_classifier",
+  "version": "drain-blockage-resnet50-v1-int8",
+  "demo": true,
+  "classes": [
+    "clear",
+    "blocked"
+  ],
+  "provenance": {
+    "architecture": "ResNet-50 binary blockage classifier, INT8 quantized ONNX",
+    "source": "DrainGuard AI published model; weights from Vandaele, Dance, and Ojha (University of Reading)",
+    "license": "MIT for DrainGuard repository; source dataset CC BY 4.0, images Crown Copyright OGL v3.0",
+    "input": "RGB 224x224 NCHW, ImageNet normalization",
+    "limitations": "UK trash-screen domain; not campus-validated; center the drain in frame."
+  },
+  "metrics": {
+    "notes": "External published audit; not measured on this campus. See DrainGuard model card.",
+    "source_evaluation": {
+      "accuracy": 0.925,
+      "balanced_accuracy": 0.925,
+      "recall": 1.0,
+      "specificity": 0.85,
+      "precision": 0.87,
+      "f1": 0.93,
+      "samples": 40,
+      "cameras": 4
+    }
+  }
+}
